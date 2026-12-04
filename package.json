@@ -1,0 +1,37 @@
+{
+  "name": "sieveglass",
+  "version": "0.1.0",
+  "description": "Probabilistic data structures in strict TypeScript: HyperLogLog++, Bloom, counting Bloom, cuckoo and xor filters, Count-Min, Count Sketch, Space-Saving, t-digest, KLL, MinHash and reservoir sampling, with merge, a compact binary format and empirically checked error bounds.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "files": ["lib/src", "README.md", "LICENSE"],
+  "main": "./lib/src/index.js",
+  "types": "./lib/src/index.d.ts",
+  "exports": {
+    ".": { "types": "./lib/src/index.d.ts", "import": "./lib/src/index.js" },
+    "./*": { "types": "./lib/src/*.d.ts", "import": "./lib/src/*.js" }
+  },
+  "sideEffects": false,
+  "keywords": ["sketch", "streaming", "hyperloglog", "bloom-filter", "cuckoo-filter", "xor-filter", "count-min", "t-digest", "kll", "minhash", "quantiles", "cardinality"],
+  "repository": { "type": "git", "url": "https://github.com/VideoGameOutlaw/sieveglass.git" },
+  "scripts": {
+    "clean": "node tools/clean.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:lib": "node tools/clean.mjs lib && tsc -p tsconfig.json",
+    "build:site": "node tools/build-site.mjs",
+    "build": "npm run build:lib && npm run build:site",
+    "test": "npm run build:lib && node --test --test-concurrency=4 \"lib/test/*.test.js\"",
+    "verify": "npm run build:lib && node lib/tools/verify.js",
+    "planted": "npm run build:lib && node tools/planted.mjs",
+    "bench": "npm run build:lib && node lib/tools/bench.js",
+    "bias-table": "npm run build:lib && node lib/tools/bias-table.js",
+    "serve": "node tools/serve.mjs",
+    "e2e": "playwright test -c e2e/playwright.config.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@types/node": "22.15.0",
+    "typescript": "5.9.3"
+  }
+}

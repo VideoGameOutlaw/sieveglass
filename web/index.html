@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sieveglass: streaming sketches under the loupe</title>
+<meta name="description" content="Stream synthetic data through HyperLogLog, Bloom, cuckoo, Count-Min, KLL and t-digest sketches and watch their estimates against the exact answers.">
+<link rel="stylesheet" href="style.css">
+<!--modulepreload-->
+<script type="module" src="js/web/src/app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="loupe" aria-hidden="true"><div class="lens"></div><div class="handle"></div></div>
+  <div class="title">
+    <h1>Sieveglass</h1>
+    <p class="tagline">Probabilistic data structures, under the loupe. Stream synthetic data through a sketch and compare what it remembers with the exact answer.</p>
+  </div>
+</header>
+
+<main>
+  <form id="controls" class="panel controls" aria-label="Stream controls">
+    <h2>Stream</h2>
+    <div class="fields">
+      <label class="field wide"><span>Sketch</span><select id="sketch" name="sketch"></select></label>
+      <label class="field wide"><span>Stream</span><select id="stream" name="stream"></select></label>
+      <div class="field" id="exponent-field"><span><label for="exponent">Zipf exponent</label> <output id="exponent-out" aria-label="Zipf exponent value"></output></span>
+        <input id="exponent" name="exponent" type="range" min="0.6" max="2" step="0.1" value="1.1"></div>
+      <label class="field" id="quantile-field"><span>Quantile</span>
+        <select id="quantile" name="quantile"><option value="0.5">0.5 (median)</option><option value="0.9">0.9</option><option value="0.99" selected>0.99</option><option value="0.999">0.999</option></select></label>
+      <label class="field check" id="conservative-field"><input id="conservative" name="conservative" type="checkbox"><span>Conservative update</span></label>
+      <label class="field"><span>Seed</span><input id="seed" name="seed" type="number" min="0" step="1" value="7" inputmode="numeric"></label>
+      <div class="field wide"><span><label for="speed">Speed</label> <output id="speed-out" aria-label="Speed value"></output></span>
+        <input id="speed" name="speed" type="range" min="0" max="100" step="1" value="55"></div>
+    </div>
+    <div class="buttons">
+      <button type="button" id="play" class="primary" aria-pressed="true">Pause</button>
+      <button type="button" id="step">Add 10,000 items</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+  </form>
+
+  <section class="panel estimate" aria-labelledby="estimate-h">
+    <h2 id="estimate-h">Estimate against the exact answer</h2>
+    <canvas id="chart" role="img" aria-label="Chart of the estimate and the exact answer"></canvas>
+    <p id="readout" class="status" role="status" aria-label="Estimate readout"></p>
+  </section>
+
+  <section class="panel inside" aria-labelledby="inside-h">
+    <h2 id="inside-h">Inside the sketch</h2>
+    <canvas id="state" role="img" aria-label="Internal state of the sketch"></canvas>
+    <p id="details" class="status" role="status" aria-label="Sketch details"></p>
+  </section>
+
+  <section class="panel memory" aria-labelledby="memory-h">
+    <h2 id="memory-h">Memory</h2>
+    <canvas id="memory" role="img" aria-label="Memory comparison"></canvas>
+    <p id="memtext" class="note"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Sieveglass is a TypeScript library with no runtime dependencies. Every stream is generated from the seed, so a reset replays it exactly. <a href="https://github.com/VideoGameOutlaw/sieveglass">Source on GitHub</a>.</p>
+</footer>
+</body>
+</html>

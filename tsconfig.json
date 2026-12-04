@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"], "types": ["node"],
+    "strict": true, "noUnusedLocals": true, "noUnusedParameters": true,
+    "noImplicitReturns": true, "noFallthroughCasesInSwitch": true, "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": true, "useUnknownInCatchVariables": true,
+    "declaration": true, "rootDir": ".", "outDir": "lib", "skipLibCheck": true, "newLine": "lf"
+  },
+  "include": ["src", "test", "tools/*.ts", "web/src"]
+}
